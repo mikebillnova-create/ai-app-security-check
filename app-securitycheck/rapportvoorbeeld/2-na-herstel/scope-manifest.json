@@ -1,0 +1,43 @@
+{
+  "scanner": "scan_bundle.py",
+  "version": "0.1.0",
+  "ruleset_sha256": "5747312488d4cb97",
+  "scanned_at": "2026-11-27T03:22:38+00:00",
+  "network": "none",
+  "bundle_name": "acme-bookings-export-fixed",
+  "bundle_sha256": "697784bedc2651394f764bfb9da97a4a",
+  "files_total": 5,
+  "files_scanned": 5,
+  "files": [
+    {
+      "path": "agent/agent.py",
+      "bytes": 252,
+      "sha256": "9e8ba5dbbe15a7cd3d964a540f6bbde712dac250ea9d12b6963e0ce7902b430f",
+      "scanned": true
+    },
+    {
+      "path": "dist/assets/index.js",
+      "bytes": 291,
+      "sha256": "90a78531f53a825b1a0de3f2351bbfafefb79948e24580dc4272ed8e7c8aa846",
+      "scanned": true
+    },
+    {
+      "path": "server/api.js",
+      "bytes": 187,
+      "sha256": "fbdac61f47cf064e22449043f3af0aa477f0d03eee1f3034b6e62c7e0ab33f6f",
+      "scanned": true
+    },
+    {
+      "path": "supabase/config.toml",
+      "bytes": 37,
+      "sha256": "0464cc4bb3410512ac34a2a3e2fa3ac07a8f6dddf383704bff684d29323fdab0",
+      "scanned": true
+    },
+    {
+      "path": "supabase/migrations/001_init.sql",
+      "bytes": 401,
+      "sha256": "6b6b7c35d2b193db4cd15dc002b40374aa22eb83a648886f1d37e274938d211f",
+      "scanned": true
+    }
+  ]
+}
