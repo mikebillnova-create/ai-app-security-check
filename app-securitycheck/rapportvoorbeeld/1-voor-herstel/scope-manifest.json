@@ -1,0 +1,61 @@
+{
+  "scanner": "scan_bundle.py",
+  "version": "0.1.0",
+  "ruleset_sha256": "5747312488d4cb97",
+  "scanned_at": "2026-11-27T03:22:38+00:00",
+  "network": "none",
+  "bundle_name": "acme-bookings-export",
+  "bundle_sha256": "001a0fe00dfab0359f4bd2014bc5625b",
+  "files_total": 8,
+  "files_scanned": 8,
+  "files": [
+    {
+      "path": ".env",
+      "bytes": 60,
+      "sha256": "463a93fb6cf778177ac6f97a7ef531b347084e81176ab2be6b407c877494ad03",
+      "scanned": true
+    },
+    {
+      "path": "agent/agent.py",
+      "bytes": 168,
+      "sha256": "579cc97f9af120374caa4ba08dd70840f98cdbb39e7238862b6dfe9f08e58c40",
+      "scanned": true
+    },
+    {
+      "path": "dist/assets/index-3f2a.js",
+      "bytes": 408,
+      "sha256": "ee37f203945c2b72e3231b1f5abaf01bb631a0d28f3f12692d5ed536245d8e3e",
+      "scanned": true
+    },
+    {
+      "path": "prompts/support.txt",
+      "bytes": 78,
+      "sha256": "90c1cdd569da13d31165691aa83dbe5466f77e8e773d478a5f0282520454f344",
+      "scanned": true
+    },
+    {
+      "path": "server/api.js",
+      "bytes": 207,
+      "sha256": "248a4713367c8283b5d26e54182de0927e8cde5eed5f50b36788a8d8374816e3",
+      "scanned": true
+    },
+    {
+      "path": "src/lib/supabase.ts",
+      "bytes": 85,
+      "sha256": "ff6d40424efe0b69ee8b4fe9e8b90a384a114e352a72cc8a5a1924e7fe125d27",
+      "scanned": true
+    },
+    {
+      "path": "supabase/config.toml",
+      "bytes": 39,
+      "sha256": "e55edb6ad2184bf974985f6795b6552e0b07e2d4b15ccfc2dcff62273e460a67",
+      "scanned": true
+    },
+    {
+      "path": "supabase/migrations/001_init.sql",
+      "bytes": 491,
+      "sha256": "1d89898076da72bcc27b6cef66cbe923363d460efa9dd345c66766568eecf69d",
+      "scanned": true
+    }
+  ]
+}
