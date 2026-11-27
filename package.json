@@ -1,0 +1,3 @@
+{ "name": "ai-app-security-check-labs", "private": true, "type": "module",
+  "scripts": { "lab1": "node labs/01-missing-rls/lab.mjs --selftest" },
+  "dependencies": { "@electric-sql/pglite": "^0.4.3" } }
