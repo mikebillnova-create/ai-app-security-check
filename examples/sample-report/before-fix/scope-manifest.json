@@ -1,60 +1,42 @@
 {
   "scanner": "scan_bundle.py",
   "version": "0.1.0",
-  "ruleset_sha256": "5747312488d4cb97",
-  "scanned_at": "2026-11-27T04:31:43+00:00",
+  "ruleset_sha256": "1a554a7ec2f8ed49",
+  "scanned_at": "2026-12-02T20:06:08+00:00",
   "network": "none",
-  "bundle_name": "acme-bookings-export",
-  "bundle_sha256": "001a0fe00dfab0359f4bd2014bc5625b",
-  "files_total": 8,
-  "files_scanned": 8,
+  "bundle_name": "1-voor-herstel",
+  "bundle_sha256": "9c5209c38b0ae2548d9895f0da2c6eb4",
+  "files_total": 5,
+  "files_scanned": 5,
   "files": [
     {
       "path": ".env",
-      "bytes": 60,
-      "sha256": "463a93fb6cf778177ac6f97a7ef531b347084e81176ab2be6b407c877494ad03",
+      "bytes": 249,
+      "sha256": "9e39c4a6c14fb189c4cd8a4003b10c664be447fd0af1f80d16a140baa541c264",
       "scanned": true
     },
     {
-      "path": "agent/agent.py",
-      "bytes": 168,
-      "sha256": "579cc97f9af120374caa4ba08dd70840f98cdbb39e7238862b6dfe9f08e58c40",
-      "scanned": true
-    },
-    {
-      "path": "dist/assets/index-3f2a.js",
-      "bytes": 408,
-      "sha256": "ee37f203945c2b72e3231b1f5abaf01bb631a0d28f3f12692d5ed536245d8e3e",
+      "path": "dist/assets/index-8c1f.js",
+      "bytes": 406,
+      "sha256": "b4aa1b42405bcc5b940ff0cf0290e3daee4f950324559b5a2b35ae737adace2b",
       "scanned": true
     },
     {
       "path": "prompts/support.txt",
-      "bytes": 78,
-      "sha256": "90c1cdd569da13d31165691aa83dbe5466f77e8e773d478a5f0282520454f344",
+      "bytes": 140,
+      "sha256": "5dd3b3be047efa7df301cdf8c394af981de7ae97eb35618f1697b2a2b6d7dfc0",
       "scanned": true
     },
     {
       "path": "server/api.js",
-      "bytes": 207,
-      "sha256": "248a4713367c8283b5d26e54182de0927e8cde5eed5f50b36788a8d8374816e3",
-      "scanned": true
-    },
-    {
-      "path": "src/lib/supabase.ts",
-      "bytes": 85,
-      "sha256": "ff6d40424efe0b69ee8b4fe9e8b90a384a114e352a72cc8a5a1924e7fe125d27",
-      "scanned": true
-    },
-    {
-      "path": "supabase/config.toml",
-      "bytes": 39,
-      "sha256": "e55edb6ad2184bf974985f6795b6552e0b07e2d4b15ccfc2dcff62273e460a67",
+      "bytes": 257,
+      "sha256": "1b0fe36d29c9f1548cfa04735046d1b9aa2defb7498f73d9682d8630f33fa67a",
       "scanned": true
     },
     {
       "path": "supabase/migrations/001_init.sql",
-      "bytes": 491,
-      "sha256": "1d89898076da72bcc27b6cef66cbe923363d460efa9dd345c66766568eecf69d",
+      "bytes": 232,
+      "sha256": "b1f6af48d2e225ffdbb15e7a7cb649277263fa98aa6d2d9a4585a9d165aa9dd8",
       "scanned": true
     }
   ]

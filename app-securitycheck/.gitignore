@@ -1,0 +1,4 @@
+# Synthetische voorbeeld-apps: gemaakt door maken/maak_voorbeeld.py.
+# Ze bevatten expres nep-sleutels (jwt-vorm) en horen niet in de repo;
+# de uitvoer (REPORT.md, findings.json, RETEST.md, scope-manifest.json) staat er wel.
+rapportvoorbeeld/voorbeeldapp/

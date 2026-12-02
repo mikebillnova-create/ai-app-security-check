@@ -1,42 +1,36 @@
 {
   "scanner": "scan_bundle.py",
   "version": "0.1.0",
-  "ruleset_sha256": "5747312488d4cb97",
-  "scanned_at": "2026-11-27T03:22:38+00:00",
+  "ruleset_sha256": "1a554a7ec2f8ed49",
+  "scanned_at": "2026-12-02T20:06:08+00:00",
   "network": "none",
-  "bundle_name": "acme-bookings-export-fixed",
-  "bundle_sha256": "697784bedc2651394f764bfb9da97a4a",
-  "files_total": 5,
-  "files_scanned": 5,
+  "bundle_name": "2-na-herstel",
+  "bundle_sha256": "f5bce5e4c888a7294a41ac1b3ba9458b",
+  "files_total": 4,
+  "files_scanned": 4,
   "files": [
     {
-      "path": "agent/agent.py",
-      "bytes": 252,
-      "sha256": "9e8ba5dbbe15a7cd3d964a540f6bbde712dac250ea9d12b6963e0ce7902b430f",
+      "path": "dist/assets/index-8c1f.js",
+      "bytes": 183,
+      "sha256": "747a90f2dc0c1c952e91e6c264589cc8ab743401cce9d70e14127c6cd896b563",
       "scanned": true
     },
     {
-      "path": "dist/assets/index.js",
-      "bytes": 291,
-      "sha256": "90a78531f53a825b1a0de3f2351bbfafefb79948e24580dc4272ed8e7c8aa846",
+      "path": "prompts/support.txt",
+      "bytes": 148,
+      "sha256": "19a3de72fafd896c05cecc42a49f5ba8961954f38cbdcce6989b3114ab460fbd",
       "scanned": true
     },
     {
       "path": "server/api.js",
-      "bytes": 187,
-      "sha256": "fbdac61f47cf064e22449043f3af0aa477f0d03eee1f3034b6e62c7e0ab33f6f",
-      "scanned": true
-    },
-    {
-      "path": "supabase/config.toml",
-      "bytes": 37,
-      "sha256": "0464cc4bb3410512ac34a2a3e2fa3ac07a8f6dddf383704bff684d29323fdab0",
+      "bytes": 288,
+      "sha256": "91d6cf7442c1b62fffdde4015eab1c2e8432b21393969d1f5fd112617787de66",
       "scanned": true
     },
     {
       "path": "supabase/migrations/001_init.sql",
-      "bytes": 401,
-      "sha256": "6b6b7c35d2b193db4cd15dc002b40374aa22eb83a648886f1d37e274938d211f",
+      "bytes": 417,
+      "sha256": "9eacbd0774b20f6eef3f62434069746252174636b2e57ee04e135f08e3bb8697",
       "scanned": true
     }
   ]

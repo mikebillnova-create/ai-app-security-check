@@ -31,7 +31,17 @@ always-true write policies, public read policies, write grants to `anon`, `SECUR
 SQL, permissive CORS, debug and admin routes, raw-HTML sinks, client-only role checks, disabled JWT verification, dangerous agent
 tools, untrusted text in system prompts, and sensitive values in logs.
 
-See [`examples/sample-report/`](examples/sample-report/) for a fake client ("Acme Bookings"): 21 findings before the fix, 21 fixed after.
+See [`examples/sample-report/`](examples/sample-report/) for a fully synthetic app (fake keys, fake users): **12 findings before
+the fix, 0 open after the re-test** (`Fixed: 12 · still open: 0 · new: 0`). Rebuild it yourself:
+
+```bash
+python3 app-securitycheck/rapportvoorbeeld/maken/maak_voorbeeld.py   # writes the synthetic app (git-ignored) and its reports
+python3 scan_bundle.py app-securitycheck/rapportvoorbeeld/voorbeeldapp/1-voor-herstel --out before/
+python3 scan_bundle.py app-securitycheck/rapportvoorbeeld/voorbeeldapp/2-na-herstel --out after/ --compare before/findings.json
+```
+
+For agents: [sample report of an AI e-mail assistant test (PDF)](https://ai-app-security.pages.dev/SAMPLE-REPORT-AI-AGENT-TEST.pdf),
+built on lab 03: one critical and one high finding, both closed in the re-test.
 
 ```bash
 python3 -m unittest discover -s tests   # 6 tests: every rule fires on a leaky fixture, nothing on a clean one, no secret values in output

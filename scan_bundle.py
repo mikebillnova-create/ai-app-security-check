@@ -41,7 +41,10 @@ RULES = {
         "Check whether the variable resolves to a real value in the built bundle.",
         "Use the service-role key only in server code or edge functions; the client uses the anon key."),
     "cors.permissive": ("P2", "Permissive CORS", False,
-        [r"Access-Control-Allow-Origin[\"']?\s*[:,]\s*[\"']\*", r"\bcors\(\s*\)", r"origin\s*:\s*(?:[\"']\*[\"']|true)\b"],
+        # A trailing \b after the whole group killed the quoted branch (no word boundary after `"*"`),
+        # so `origin: "*"`, the most common form, was never reported.
+        [r"Access-Control-Allow-Origin[\"']?\s*[:,]\s*[\"']\*", r"\bcors\(\s*\)",
+         r"origin\s*:\s*[\"']\*[\"']", r"origin\s*:\s*\btrue\b"],
         "Any website can call this API from a visitor's browser; with credentials that is account takeover territory.",
         "Send a request with an unknown Origin header in the test environment and inspect the response headers.",
         "Allow-list the exact front-end origins; never combine a wildcard with credentials."),
@@ -77,8 +80,14 @@ RULES = {
         "Inspect the function body and who may execute it.",
         "Add `set search_path = ''` and schema-qualify every object."),
     "sql.string_built_query": ("P1", "SQL built from interpolated strings", False,
+        # Also the most common JS form, "SELECT ... " + variable. A class like [^"'] breaks as soon as the
+        # query holds an apostrophe (email='...'), so each quote type has its own branch.
         [r"(?i)(?:query|execute|raw|exec)\s*\(\s*`\s*(?:select|insert|update|delete)[^`]*\$\{",
-         r"(?i)(?:execute|query)\s*\(\s*f[\"'](?:select|insert|update|delete)[^\"']*\{"],
+         r"(?i)(?:execute|query)\s*\(\s*f[\"'](?:select|insert|update|delete)[^\"']*\{",
+         r"(?i)(?:query|execute|raw)\s*\(\s*\"[^\"\n]*(?:select|insert|update|delete)[^\"\n]*\"\s*\+\s*\w",
+         r"(?i)(?:query|execute|raw)\s*\(\s*'[^'\n]*(?:select|insert|update|delete)[^'\n]*'\s*\+\s*\w",
+         r"(?i)(?:const|let|var)\s+\w*(?:sql|query|stmt|q)\w*\s*=\s*\"[^\"\n]*(?:select|insert|update|delete)[^\"\n]*\"\s*\+\s*\w",
+         r"(?i)(?:const|let|var)\s+\w*(?:sql|query|stmt|q)\w*\s*=\s*'[^'\n]*(?:select|insert|update|delete)[^'\n]*'\s*\+\s*\w"],
         "Interpolated SQL is the classic injection path.",
         "Trace whether user input reaches the interpolation; test with a quote in the test environment.",
         "Use parameterised queries or the query builder."),
@@ -102,7 +111,9 @@ RULES = {
         "Check what the variable holds at runtime and where logs are shipped.",
         "Log identifiers, never the secret or personal value."),
     "auth.client_side_role_check": ("P3", "Role check in client code", True,
-        [r"(?i)(?:user|profile|session|currentUser)\??\.(?:role|is_?admin|isAdmin)\s*={2,3}\s*[\"']?(?:admin|true)"],
+        # Also a role read from localStorage and compared in the browser, as common as user.role === "admin".
+        [r"(?i)(?:user|profile|session|currentUser)\??\.(?:role|is_?admin|isAdmin)\s*={2,3}\s*[\"']?(?:admin|true)",
+         r"(?i)(?:localStorage|sessionStorage)\.getItem\(\s*[\"'](?:role|is_?admin|isAdmin|user_?role)[\"']\s*\)\s*={2,3}\s*[\"']?(?:admin|true)"],
         "A client-side role check is a UI hint, not access control; the API must enforce the same rule.",
         "Call the underlying API or table directly as a normal user in the test environment.",
         "Enforce roles in RLS policies or server code; keep the client check only for display."),
@@ -151,7 +162,7 @@ def jwt_claims(tok):
 
 
 SENSITIVE_WORD = re.compile(r"(?i)\b(?:password|passwd|secret|api_?key|access_?token|refresh_?token|token|ssn|iban|"
-                            r"passport|card_?number|credit_?card)\b(?!\s*[.\[(])")
+                            r"passport|card_?number|credit_?card|authorization|cookie|session_?id|otp|jwt)\b(?!\s*[.\[(])")
 
 
 def sensitive_args(args):
