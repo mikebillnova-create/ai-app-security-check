@@ -23,6 +23,9 @@ SECRET_PATTERNS = [  # (type, regex); volgorde telt: specifiek vóór generiek
     ("anthropic_key", r"sk-ant-[A-Za-z0-9_\-]{20,}"),
     ("openai_key", r"sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-]{20,}"),
     ("stripe_secret", r"(?:sk|rk)_live_[A-Za-z0-9]{16,}"),
+    # Replaces the service_role JWT; sb_publishable_ is public. The lookaheads drop identifiers and placeholders:
+    # a tail that is all lower case or all upper case (sb_secret_key_for_..., sb_secret_xxxx, sb_secret_YOUR_KEY_HERE).
+    ("supabase_secret_key", r"sb_secret_(?=[a-z_\-]*[A-Z0-9])(?=[A-Z_\-]*[a-z0-9])[A-Za-z0-9_\-]{20,}"),
     ("aws_access_key", r"AKIA[0-9A-Z]{16}"),
     ("google_api_key", r"AIza[0-9A-Za-z_\-]{35}"),
     ("github_token", r"gh[pousr]_[A-Za-z0-9]{36,}"),
@@ -144,6 +147,9 @@ SECRET_RULES = {
     "supabase.service_role_key": ("P1", "Supabase service-role JWT in bundle", "This key bypasses every row-level security policy.",
         "Decoded payload says role=service_role; confirm with the owner whether the project is live.",
         "Rotate the JWT secret / service key and keep it server-side only."),
+    "supabase.secret_key": ("P1", "Supabase secret key in bundle", "This key bypasses every row-level security policy, "
+        "wherever it sits in the export.", "Confirm with the owner whether the project is live; never test it yourself.",
+        "Revoke the key in the dashboard, create a new one and keep it in server env only."),
     "secret.jwt": ("P3", "Signed token in bundle", "Embedded tokens can grant access until they expire.",
         "Check expiry and audience with the owner.", "Do not ship long-lived tokens in code."),
 }
@@ -248,7 +254,8 @@ def scan(bundle):
         for typ, rx in SECRET_PATTERNS:
             for m in re.finditer(rx, text):
                 fp = sha(m.group(0))[:12]
-                add(secret_rule(rel, client), m.start(), fp, {"secret_type": typ, "secret_fp": fp})
+                rule = "supabase.secret_key" if typ == "supabase_secret_key" else secret_rule(rel, client)
+                add(rule, m.start(), fp, {"secret_type": typ, "secret_fp": fp})
         for m in JWT_RE.finditer(text):
             claims, fp = jwt_claims(m.group(0)), sha(m.group(0))[:12]
             role = claims.get("role")

@@ -50,6 +50,33 @@ class ScanTests(unittest.TestCase):
             self.assertNotIn(value, blob)
         self.assertIn("REDACTED", blob)
 
+    def scan_files(self, files):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        bundle = pathlib.Path(tmp.name, "b")
+        mf._write(bundle, files)
+        with NoNetwork():
+            sb.main([str(bundle), "--out", str(bundle.with_name("out"))])
+        return bundle.with_name("out"), json.loads((bundle.with_name("out") / "findings.json").read_text())["findings"]
+
+    def test_supabase_secret_key_is_p1_in_client_and_server(self):
+        key = "sb_" + "secret_" + mf.FAKE  # new-style Supabase key: no JWT, so the service_role check never sees it
+        call = f'const admin = createClient(URL, "{key}");\n'
+        out, findings = self.scan_files({"dist/assets/index.js": call + f'const pub = "sb_publishable_{mf.FAKE}";\n',
+                                         "server/api.js": call})
+        self.assertEqual([(f["rule"], f["priority"], f["file"]) for f in findings],
+                         [("supabase.secret_key", "P1", "dist/assets/index.js"), ("supabase.secret_key", "P1", "server/api.js")])
+        self.assertNotIn(key, "".join(p.read_text() for p in out.iterdir()))
+
+    def test_supabase_secret_variable_name_is_not_a_key(self):
+        _, findings = self.scan_files({"dist/assets/index.js": "const sb_" + "secret_key_for_admin_client = load();\n"})
+        self.assertEqual(findings, [])
+
+    def test_supabase_secret_placeholder_is_not_a_key(self):
+        _, findings = self.scan_files({"docs/setup.md": "".join(
+            "SUPABASE_SECRET_KEY=sb_" + "secret_" + tail + "\n" for tail in ("x" * 24, "YOUR_SECRET_KEY_HERE"))})
+        self.assertEqual(findings, [])
+
     def test_status_and_severity_defaults(self):
         _, findings = self.run_scan("positive")
         self.assertTrue(all(f["status"] == "needs_validation" and f["severity"] is None for f in findings))
