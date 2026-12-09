@@ -44,7 +44,7 @@ For agents: [sample report of an AI e-mail assistant test (PDF)](https://ai-app-
 built on lab 03: one critical and one high finding, both closed in the re-test.
 
 ```bash
-python3 -m unittest discover -s tests   # 9 tests: every rule fires on a leaky fixture, nothing on a clean one, no secret values in output
+python3 -m unittest discover -s tests   # 10 tests: every rule fires on a leaky fixture, nothing on a clean one, no secret values in output, both scanner copies report the same
 ```
 
 ## The labs
