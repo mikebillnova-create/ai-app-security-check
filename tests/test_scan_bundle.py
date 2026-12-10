@@ -87,6 +87,28 @@ class ScanTests(unittest.TestCase):
             "SUPABASE_SECRET_KEY=sb_" + "secret_" + tail + "\n" for tail in ("x" * 24, "YOUR_SECRET_KEY_HERE"))})
         self.assertEqual(findings, [])
 
+    def test_url_and_id_token_secrets_are_found_and_redacted(self):
+        slack = "https://hooks.slack" + ".com/services/T01ABCDE2F3/B04GHIJK5L6/" + "a1B2c3D4e5F6g7H8i9J0k1L2"
+        discord = "https://discord" + ".com/api/webhooks/123456789012345678/" + "aB3_-" * 13
+        telegram = "7312345678:" + "AAF" + "k3Jd8_x-Qw92LmNp0Zr4TyUv6HbCe1Gs"
+        out, findings = self.scan_files({"flows/n8n.json": f'{{"u1": "{slack}", "u2": "{discord}", "t": "bot{telegram}/sendMessage"}}\n'})
+        self.assertEqual(sorted(f["secret_type"] for f in findings), ["discord_webhook", "slack_webhook", "telegram_bot_token"])
+        text = "".join(p.read_text() for p in out.iterdir())
+        for secret in ("a1B2c3D4e5F6g7H8i9J0k1L2", "aB3_-aB3_-", "k3Jd8_x-Qw92LmNp0Zr4TyUv6HbCe1Gs", "123456789012345678"):
+            self.assertNotIn(secret, text)
+        self.assertIn("[REDACTED:slack_webhook:", text)
+
+    def test_webhook_and_bot_token_placeholders_are_silent(self):
+        placeholders = ["https://hooks.slack" + ".com/services/T00000000/B00000000/" + "X" * 24,  # Slack's documentation example
+                        "https://hooks.slack" + ".com/services/T01ABCDE2F3/B04GHIJK5L6/" + "a1B2c3",  # truncated
+                        "https://discord" + ".com/api/webhooks/123456789012345678/" + "x" * 68,
+                        "https://discord" + ".com/api/webhooks/123456789012345678/" + "aB3_-",  # truncated
+                        "123456:" + "ABC-DEF1234ghIkl-zyx57W2v1u123ew11",  # Telegram's documentation example
+                        "7312345678:" + "A" * 35,
+                        "7312345678:" + "AAFk3Jd8_x-Qw92LmNp0Zr4TyUv6HbCe1Gs5xyz"]  # too long: not a bot token
+        _, findings = self.scan_files({"flows/n8n.json": "".join(f'"{p}"\n' for p in placeholders)})
+        self.assertEqual(findings, [])
+
     def test_status_and_severity_defaults(self):
         _, findings = self.run_scan("positive")
         self.assertTrue(all(f["status"] == "needs_validation" and f["severity"] is None for f in findings))

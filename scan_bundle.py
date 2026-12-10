@@ -30,6 +30,11 @@ SECRET_PATTERNS = [  # (type, regex); volgorde telt: specifiek vóór generiek
     ("github_token", r"gh[pousr]_[A-Za-z0-9]{36,}"),
     ("github_pat", r"github_pat_[A-Za-z0-9_]{50,}"),
     ("slack_token", r"xox[baprs]-[A-Za-z0-9\-]{10,}"),
+    # Credentials inside a URL or as id:token. The lookahead drops placeholders: a secret part of one repeated character
+    # (XXXXXXXX..., 000000...) or an all-zero id; truncated values fall short of the length.
+    ("slack_webhook", r"https://hooks\.slack\.com/services/T(?!0{8})[A-Z0-9]{8,}/B[A-Z0-9]{8,}/(?!(.)\1{7})[A-Za-z0-9]{20,}"),
+    ("discord_webhook", r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/api/(?:v\d+/)?webhooks/\d{17,20}/(?!(.)\1{7})[A-Za-z0-9_\-]{60,}"),
+    ("telegram_bot_token", r"(?<!\d)\d{8,10}:(?!(.)\1{7})[A-Za-z0-9_\-]{35}(?![A-Za-z0-9_\-])"),
     ("private_key", r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
 ]
 JWT_RE = re.compile(r"eyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}")
