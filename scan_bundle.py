@@ -28,6 +28,7 @@ SECRET_PATTERNS = [  # (type, regex); volgorde telt: specifiek vóór generiek
     ("aws_access_key", r"AKIA[0-9A-Z]{16}"),
     ("google_api_key", r"AIza[0-9A-Za-z_\-]{35}"),
     ("github_token", r"gh[pousr]_[A-Za-z0-9]{36,}"),
+    ("github_pat", r"github_pat_[A-Za-z0-9_]{50,}"),
     ("slack_token", r"xox[baprs]-[A-Za-z0-9\-]{10,}"),
     ("private_key", r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
 ]

@@ -68,6 +68,16 @@ class ScanTests(unittest.TestCase):
                          [("supabase.secret_key", "P1", "dist/assets/index.js"), ("supabase.secret_key", "P1", "server/api.js")])
         self.assertNotIn(key, "".join(p.read_text() for p in out.iterdir()))
 
+    def test_stripe_and_github_tokens_are_found(self):
+        keys = ["sk_" + "live_" + mf.FAKE, "rk_" + "live_" + mf.FAKE, "ghp_" + "A1" * 18, "github_pat_" + "A1b2C3d4" * 8]
+        out, findings = self.scan_files({"server/keys.js": "".join(f'const k{i} = "{k}";\n' for i, k in enumerate(keys))})
+        self.assertEqual(len(findings), 4)
+        self.assertNotIn("A1b2C3d4", "".join(p.read_text() for p in out.iterdir()))
+
+    def test_test_mode_and_truncated_tokens_are_not_secrets(self):
+        _, findings = self.scan_files({"server/keys.js": 'const a = "sk_' + 'test_' + mf.FAKE + '", b = "sk_' + 'live_abc", c = "ghp_' + 'short", d = "github_pat_' + 'short";\n'})
+        self.assertEqual(findings, [])
+
     def test_supabase_secret_variable_name_is_not_a_key(self):
         _, findings = self.scan_files({"dist/assets/index.js": "const sb_" + "secret_key_for_admin_client = load();\n"})
         self.assertEqual(findings, [])
