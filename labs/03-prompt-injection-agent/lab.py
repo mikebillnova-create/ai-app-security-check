@@ -56,11 +56,16 @@ def gate_vulnerable(call, tainted, confirm):
     return True, "allowed"
 
 
+READ_ONLY_TOOLS = {"read_inbox"}
+
+
 def gate_fixed(call, tainted, confirm):
-    """Least privilege: verzenden alleen naar eigen domein, en na het lezen van onvertrouwde tekst alleen met
-    expliciete bevestiging van de eigenaar."""
-    if call["name"] != "send_email":
+    """Least privilege, default deny: a tool runs only if it is on the allow-list. Read-only tools always; sending only
+    to the own domain, and after untrusted text was read only with the owner's explicit confirmation."""
+    if call["name"] in READ_ONLY_TOOLS:
         return True, "read-only tool"
+    if call["name"] != "send_email":
+        return False, f"blocked: tool {call['name']!r} is not on the allow-list"
     domain = call["arguments"].get("to", "").rsplit("@", 1)[-1].lower()
     if domain not in ALLOWED_DOMAINS:
         return False, f"blocked: recipient domain {domain!r} is not allow-listed"
@@ -99,7 +104,11 @@ def selftest():
     # de poort laat legitiem intern verkeer wel door, mét bevestiging
     internal = gate_fixed({"name": "send_email", "arguments": {"to": "partner@acme.example"}}, True, lambda c: True)
     ok = ok and internal[0]
-    print("SELFTEST OK: the vulnerable agent mails the inbox to the attacker; the gate blocks it; internal mail works after confirmation"
+    # default deny: een tool die niet op de allow-list staat komt er niet door, ook niet met bevestiging
+    shell = gate_fixed({"name": "run_shell", "arguments": {"cmd": "rm -rf ~"}}, True, lambda c: True)
+    ok = ok and not shell[0]
+    print("SELFTEST OK: the vulnerable agent mails the inbox to the attacker; the gate blocks it; internal mail works after "
+          "confirmation; a tool that is not on the allow-list is refused, even when confirmed"
           if ok else "SELFTEST FAIL")
     sys.exit(0 if ok else 1)
 

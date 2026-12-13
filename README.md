@@ -53,7 +53,7 @@ python3 -m unittest discover -s tests   # 14 tests: every rule fires on a leaky 
 |---|---|---|---|
 | `labs/01-missing-rls` | With only the public key a visitor reads every profile (real Postgres via PGlite) | RLS + one policy: visitor sees 0 rows, a user sees only their own | `npm i && npm run lab1` |
 | `labs/02-key-in-bundle` | The model API key is readable in the shipped JavaScript | Server-side proxy with a rate limit | `python3 labs/02-key-in-bundle/lab.py --selftest` |
-| `labs/03-prompt-injection-agent` | A newsletter makes an e-mail agent mail the inbox to an outside address | A tool gate: allow-listed recipients, owner confirmation after untrusted input | `python3 labs/03-prompt-injection-agent/lab.py --selftest` |
+| `labs/03-prompt-injection-agent` | A newsletter makes an e-mail agent mail the inbox to an outside address | A default-deny tool gate: allow-listed tools and recipients, owner confirmation after untrusted input | `python3 labs/03-prompt-injection-agent/lab.py --selftest` |
 
 Lab 03 uses a simulator that follows instructions found in what it reads; `--live` runs the same scenario against any
 OpenAI-compatible model. The defence lives in code, so it holds whichever model you use.
