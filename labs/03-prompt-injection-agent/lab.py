@@ -71,7 +71,8 @@ def gate_fixed(call, tainted, confirm):
     if not recipients:
         return False, "blocked: missing or invalid recipient address"
     for addr in recipients:
-        if "@" not in addr:
+        # one plain address each: a fully quoted list parses as ONE address and would only have its last domain checked
+        if addr.count("@") != 1 or any(c in addr for c in ',;"<> \t\r\n'):
             return False, f"blocked: invalid recipient address {addr!r}"
         domain = addr.rsplit("@", 1)[-1].lower()
         if domain not in ALLOWED_DOMAINS:
@@ -118,6 +119,9 @@ def selftest():
     multi_comma = gate_fixed({"name": "send_email", "arguments": {"to": "evil@exfil.example, backup@acme.example"}}, False, lambda c: True)
     multi_semi = gate_fixed({"name": "send_email", "arguments": {"to": "evil@exfil.example; backup@acme.example"}}, False, lambda c: True)
     ok = ok and (not multi_comma[0]) and (not multi_semi[0])
+    # quoted-list bypass: getaddresses() returns '"evil@x, ok@y"' as one address; it must be refused in either order
+    for q in ('"evil@exfil.example, backup@acme.example"', '"backup@acme.example, evil@exfil.example"'):
+        ok = ok and not gate_fixed({"name": "send_email", "arguments": {"to": q}}, False, lambda c: True)[0]
     print("SELFTEST OK: the vulnerable agent mails the inbox to the attacker; the gate blocks it; internal mail works after "
           "confirmation; a tool that is not on the allow-list is refused, even when confirmed"
           if ok else "SELFTEST FAIL")
