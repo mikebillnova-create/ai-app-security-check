@@ -1,6 +1,6 @@
 # App Security Check — static bundle report
 
-- Bundle: `2-na-herstel` · hash `f5bce5e4c888a7294a41ac1b3ba9458b` · 4/4 files scanned
+- Bundle: `after-fix` · hash `f5bce5e4c888a7294a41ac1b3ba9458b` · 4/4 files scanned
 - Scanner 0.1.0 · ruleset `1a554a7ec2f8ed49` · 2026-12-02T20:06:08+00:00 · network: none
 
 ## Scorecard

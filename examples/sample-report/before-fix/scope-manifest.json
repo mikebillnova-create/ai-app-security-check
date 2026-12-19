@@ -4,7 +4,7 @@
   "ruleset_sha256": "1a554a7ec2f8ed49",
   "scanned_at": "2026-12-02T20:06:08+00:00",
   "network": "none",
-  "bundle_name": "1-voor-herstel",
+  "bundle_name": "before-fix",
   "bundle_sha256": "9c5209c38b0ae2548d9895f0da2c6eb4",
   "files_total": 5,
   "files_scanned": 5,

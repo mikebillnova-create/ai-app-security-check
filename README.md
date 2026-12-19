@@ -36,8 +36,8 @@ the fix, 0 open after the re-test** (`Fixed: 12 · still open: 0 · new: 0`). Re
 
 ```bash
 python3 app-securitycheck/rapportvoorbeeld/maken/maak_voorbeeld.py   # writes the synthetic app (git-ignored) and its reports
-python3 scan_bundle.py app-securitycheck/rapportvoorbeeld/voorbeeldapp/1-voor-herstel --out before/
-python3 scan_bundle.py app-securitycheck/rapportvoorbeeld/voorbeeldapp/2-na-herstel --out after/ --compare before/findings.json
+python3 scan_bundle.py app-securitycheck/rapportvoorbeeld/voorbeeldapp/before-fix --out before/
+python3 scan_bundle.py app-securitycheck/rapportvoorbeeld/voorbeeldapp/after-fix --out after/ --compare before/findings.json
 ```
 
 For agents: [sample report of an AI e-mail assistant test (PDF)](https://ai-app-security.pages.dev/SAMPLE-REPORT-AI-AGENT-TEST.pdf),
@@ -57,6 +57,14 @@ python3 -m unittest discover -s tests   # 14 tests: every rule fires on a leaky 
 
 Lab 03 uses a simulator that follows instructions found in what it reads; `--live` runs the same scenario against any
 OpenAI-compatible model. The defence lives in code, so it holds whichever model you use.
+
+## Write-ups
+
+Each one walks through a lab in this repo: the attack, the fix and the test that keeps the fix in place.
+
+- [One public key, every user's data: the Supabase mistake AI app builders keep making](writeups/supabase-public-key-rls.md) (lab 01)
+- [Your OpenAI key is sitting in the JavaScript every visitor downloads](writeups/openai-key-in-javascript-bundle.md) (lab 02)
+- [A newsletter told my AI assistant to mail my inbox to a stranger. It did.](writeups/prompt-injection-newsletter-agent.md) (lab 03)
 
 ## Want someone to check your app?
 

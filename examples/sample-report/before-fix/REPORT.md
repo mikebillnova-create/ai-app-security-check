@@ -1,6 +1,6 @@
 # App Security Check — static bundle report
 
-- Bundle: `1-voor-herstel` · hash `9c5209c38b0ae2548d9895f0da2c6eb4` · 5/5 files scanned
+- Bundle: `before-fix` · hash `9c5209c38b0ae2548d9895f0da2c6eb4` · 5/5 files scanned
 - Scanner 0.1.0 · ruleset `1a554a7ec2f8ed49` · 2026-12-02T20:06:08+00:00 · network: none
 
 ## Scorecard

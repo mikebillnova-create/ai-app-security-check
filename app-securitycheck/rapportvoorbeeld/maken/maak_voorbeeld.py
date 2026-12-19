@@ -117,11 +117,11 @@ def scan(bundel: pathlib.Path, uit: pathlib.Path, vergelijk: pathlib.Path | None
 
 
 def main() -> int:
-    schrijf(APP / "1-voor-herstel", voor_herstel())
-    schrijf(APP / "2-na-herstel", na_herstel())
-    scan(APP / "1-voor-herstel", ROOT / "1-voor-herstel")
-    scan(APP / "2-na-herstel", ROOT / "2-na-herstel", vergelijk=ROOT / "1-voor-herstel" / "findings.json")
-    retest = (ROOT / "2-na-herstel" / "RETEST.md").read_text(encoding="utf-8").splitlines()[2]
+    schrijf(APP / "before-fix", voor_herstel())
+    schrijf(APP / "after-fix", na_herstel())
+    scan(APP / "before-fix", ROOT / "before-fix")
+    scan(APP / "after-fix", ROOT / "after-fix", vergelijk=ROOT / "before-fix" / "findings.json")
+    retest = (ROOT / "after-fix" / "RETEST.md").read_text(encoding="utf-8").splitlines()[2]
     print("voorbeeld opnieuw opgebouwd:", retest)
     return 0
 
